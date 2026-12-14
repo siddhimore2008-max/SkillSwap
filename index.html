@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Peer Skill Exchange &amp; Time-Credit Platform</title>
+  <link rel="icon" type="image/png" href="assets/skillswap-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-logo">
+          <img src="assets/skillswap-logo.png" alt="SkillSwap logo" class="brand-logo-img" />
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">SkillSwap</span>
+            <span class="roll-badge" aria-label="Student Roll Number 2601040092">
+              Roll No: <strong>2601040092</strong>
+            </span>
+          </div>
+          <p class="brand-subtitle">Peer Skill Exchange &amp; Time-Credit Platform</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="switcher-group">
+          <label for="memberSwitcher" class="control-label">Demo Member</label>
+          <select id="memberSwitcher" class="member-select" aria-label="Switch active demo member"></select>
+        </div>
+        <button id="resetDemoBtn" type="button" class="btn btn-outline-danger btn-sm">
+          Reset Demo
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <div class="container nav-tabs" id="navTabs">
+        <button type="button" class="nav-tab is-active" data-tab="marketplace">
+          <span>Marketplace</span>
+          <span class="tab-pill" id="navCountMarketplace">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="wallet">
+          <span>Wallet</span>
+          <span class="tab-pill tab-pill-credit" id="navWalletBalance">0 cr</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="sessions">
+          <span>My Sessions</span>
+          <span class="tab-pill" id="navCountSessions">0/3</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="mentor">
+          <span>Mentor Desk</span>
+          <span class="tab-pill" id="navCountMentor">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="container main-content">
+    <div id="globalAlert" class="alert-region" aria-live="polite"></div>
+    <div id="viewRoot"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>SkillSwap &middot; Peer Skill Exchange &amp; Time-Credit Platform</span>
+      <span>Roll Number: <strong>2601040092</strong> &middot; All state persisted locally in browser storage</span>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow" id="bookingModalCategory"></p>
+          <h2 id="bookingModalTitle" class="modal-title"></h2>
+        </div>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close booking dialog">&times;</button>
+      </div>
+      <div id="bookingModalAlert" class="modal-alert" aria-live="polite"></div>
+      <div id="bookingModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script defer src="js/seed.js"></script>
+  <script defer src="js/service.js"></script>
+  <script defer src="js/ui.js"></script>
+</body>
+</html>
